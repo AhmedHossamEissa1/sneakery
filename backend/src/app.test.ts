@@ -15,3 +15,11 @@ describe("GET /health", () => {
     expect(response.body).toEqual({ status: "ok", db: "up" });
   });
 });
+describe("unknown routes", () => {
+  it("returns the standard error format", async () => {
+    const response = await request(app).get("/nope");
+
+    expect(response.status).toBe(404);
+    expect(response.body.error.code).toBe("NOT_FOUND");
+  });
+});

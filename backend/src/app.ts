@@ -1,9 +1,12 @@
 import express from "express";
 import { prisma } from "./shared/db/prisma";
+import cookieParser from "cookie-parser";
+import { errorHandler, notFoundHandler } from "./shared/middleware/error-handler";
 
 export const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.get("/health", async (_req, res) => {
   try {
@@ -15,3 +18,5 @@ app.get("/health", async (_req, res) => {
     });
   }
 });
+app.use(notFoundHandler);
+app.use(errorHandler);
